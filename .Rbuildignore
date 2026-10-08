@@ -1,0 +1,8 @@
+^data-raw$
+^CITATION\.cff$
+^README\.md$
+^\.github$
+^.*\.Rproj$
+^\.Rproj\.user$
+^paper-simulation$
+^downloads$

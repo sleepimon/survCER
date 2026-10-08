@@ -1,0 +1,36 @@
+Package: icerci
+Type: Package
+Title: Influence-Function Confidence Intervals for Cost-Effectiveness Ratios with Censored Data
+Version: 0.1.0
+Authors@R: c(
+    person("Wenpu", "Ma", email = "ella1018ma@gmail.com", role = c("aut", "cre")),
+    person("Gengsheng", "Qin", role = "aut"),
+    person("Chi-Kuang", "Yeh", role = "aut")
+    )
+Description: Point estimates and influence-function based normal-approximation
+    confidence intervals for the mean-based incremental cost-effectiveness
+    ratio (ICER) and the arm-specific average cost-effectiveness ratios
+    (ACERs) when survival time and medical cost are subject to right
+    censoring. Mean cost is estimated by the inverse-probability-of-censoring
+    weighted estimator of Bang and Tsiatis (2000) <doi:10.1093/biomet/87.2.329>,
+    restricted mean survival by the Kaplan-Meier estimator, and the variance
+    by the plug-in influence functions of both estimators, including the
+    Stute (1995) <doi:10.1214/aos/1176324703> survival influence function.
+    The confidence interval includes a finite-sample correction to the
+    denominator. A data generator reproducing the simulation design of the
+    accompanying paper is included.
+License: MIT + file LICENSE
+Encoding: UTF-8
+Depends: R (>= 3.6.0)
+Imports:
+    survival,
+    stats
+Suggests:
+    testthat (>= 3.0.0),
+    knitr,
+    rmarkdown
+VignetteBuilder: knitr
+Config/testthat/edition: 3
+RoxygenNote: 7.3.1
+URL: https://github.com/sleepimon/icerci
+BugReports: https://github.com/sleepimon/icerci/issues

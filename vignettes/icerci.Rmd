@@ -1,0 +1,107 @@
+---
+title: "Getting started with icerci"
+output: rmarkdown::html_vignette
+vignette: >
+  %\VignetteIndexEntry{Getting started with icerci}
+  %\VignetteEngine{knitr::rmarkdown}
+  %\VignetteEncoding{UTF-8}
+---
+
+```{r setup, include = FALSE}
+knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
+library(icerci)
+```
+
+`icerci` estimates the mean-based incremental cost-effectiveness ratio (ICER)
+and the arm-specific average cost-effectiveness ratios (ACERs) when survival
+time and cost are right-censored, with influence-function normal confidence
+intervals.
+
+## 1. Preparing your data
+
+You need **one row per subject** with four variables:
+
+| variable | meaning |
+|----------|---------|
+| `time`   | observed follow-up, \(X = \min(T, C)\) |
+| `status` | 1 = death observed, 0 = censored |
+| `cost`   | cumulative cost over \([0, \min(X, \tau)]\) |
+| `arm`    | treatment group (two values) |
+
+Choose the horizon \(\tau\) first. A sensible \(\tau\) is one where a
+reasonable fraction of subjects in *both* arms is still under follow-up, so
+that the probability of remaining uncensored, \(K(\tau)\), is not close to
+zero. `icer_ci()` warns when \(K(\tau) < 0.10\).
+
+Costs incurred after \(\tau\) must be removed before analysis. If you have a
+cost history (cost records with start and stop dates), sum the records
+falling in \([0, \tau]\) and pro-rate any record that straddles \(\tau\).
+If you only have total cost over the whole follow-up, a common
+approximation is linear pro-rating for subjects followed beyond \(\tau\):
+
+```{r, eval = FALSE}
+mydata$cost_tau <- with(mydata, ifelse(time > tau, cost * tau / time, cost))
+```
+
+## 2. Fitting
+
+Here we use simulated data from the design of the accompanying paper
+(true ICER = 3000, 30% censoring).
+
+```{r}
+set.seed(2026)
+d <- simulate_icer_data(n0 = 300, n1 = 300, R0 = 3000, censoring = 0.30)
+head(d)
+attr(d, "truth")[c("R0", "ACER0", "ACER1")]
+
+fit <- icer_ci(d, time = "time", status = "status", cost = "cost",
+               arm = "arm", tau = 30)
+fit
+```
+
+`summary()` adds the ACERs, the increments with their influence-function
+standard errors, and per-arm diagnostics:
+
+```{r}
+summary(fit)
+```
+
+Intervals at a different level do not require refitting:
+
+```{r}
+confint(fit, level = 0.90)
+as.data.frame(fit)
+```
+
+A single arm's ACER can also be estimated on its own:
+
+```{r}
+acer_ci(d[d$arm == 1, ], "time", "status", "cost", tau = 30)
+```
+
+## 3. When the ICER is hard to interpret
+
+A ratio is unstable when the effectiveness difference is close to zero.
+`icer_ci()` warns if the incremental restricted mean survival is not
+significantly different from zero; in that case also report the incremental
+net benefit, or the joint uncertainty of the cost and effect increments
+(available from `summary(fit)$increments`).
+
+```{r}
+set.seed(5)
+weak <- simulate_icer_data(100, 100, R0 = 6000, censoring = 0.3,
+                           lambda1 = 0.098)
+fit_weak <- icer_ci(weak, "time", "status", "cost", "arm", tau = 30)
+```
+
+## 4. Validation
+
+The package test suite checks that
+
+* the vectorized influence functions agree with a term-by-term loop
+  implementation of the formulas;
+* results reproduce the simulation script of the accompanying paper exactly
+  on the same random draws;
+* the Bang–Tsiatis mean cost agrees exactly with the independent
+  implementation in the `ccostr` package (an R port of the Stata `hcost`
+  command of Chen, Rolfes and Zhao, 2015) on its example data.

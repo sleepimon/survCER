@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "icerci: Influence-Function Confidence Intervals for Cost-Effectiveness Ratios with Censored Data"
+version: 0.1.0
+date-released: 2026-10-07
+license: MIT
+repository-code: "https://github.com/sleepimon/icerci"
+authors:
+  - family-names: Ma
+    given-names: Wenpu
+    affiliation: Georgia State University
+  - family-names: Qin
+    given-names: Gengsheng
+    affiliation: Georgia State University
+  - family-names: Yeh
+    given-names: Chi-Kuang
+    affiliation: Georgia State University
+keywords:
+  - cost-effectiveness analysis
+  - ICER
+  - censored data
+  - influence function
+  - survival analysis
