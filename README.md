@@ -9,11 +9,14 @@ right-censored.
 - Effectiveness: Kaplan–Meier restricted mean survival up to a horizon τ
 - Variance: plug-in influence functions of both estimators (Stute's KM influence function), with a finite-sample correction to the denominator
 
-## Authors
+**Authors**
 
-**Wenpu Ma** is the package author and maintainer. Coauthors: Gengsheng Qin
-and Chi-Kuang Yeh, Georgia State University. The original author and copyright
-information is preserved in `DESCRIPTION`, `CITATION.cff`, and `LICENSE`.
+Wenpu Ma (Georgia State University)
+
+Gengsheng Qin (Georgia State University)
+
+Chi-Kuang Yeh (Georgia State University)
+[![ORCID](https://img.shields.io/badge/ORCID-0000--0001--7057--2096-A6CE39?logo=orcid.png)](https://orcid.org/0000-0001-7057-2096)
 
 ## Installation for lab members
 
