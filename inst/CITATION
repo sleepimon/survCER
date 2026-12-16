@@ -5,12 +5,12 @@ bibentry(
   author   = c(person("Wenpu", "Ma"), person("Gengsheng", "Qin"), person("Chi-Kuang", "Yeh")),
   year     = "2026",
   note     = "R package version 0.1.0",
-  url      = "https://github.com/sleepimon/icerci",
+  url      = "https://github.com/sleepimon/survCER",
   textVersion = paste(
     "Ma W, Qin G, Yeh C-K (2026).",
     "survCER: Statistical Inference for Cost-Effectiveness Ratios",
     "with Censored Survival Data. R package version 0.1.0.",
-    "https://github.com/sleepimon/icerci"
+    "https://github.com/sleepimon/survCER"
   )
 )
 

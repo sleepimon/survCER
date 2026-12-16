@@ -25,17 +25,15 @@ Chi-Kuang Yeh (Georgia State University)
 
 ### Install from GitHub
 
-The GitHub repository is `sleepimon/icerci`. The R package name is `survCER`.
-
 ```r
 install.packages("remotes")
-remotes::install_github("sleepimon/icerci", build_vignettes = TRUE)
+remotes::install_github("sleepimon/survCER", build_vignettes = TRUE)
 library(survCER)
 ```
 
 ### Install version 0.1.0 from the source archive
 
-Download [`survCER_0.1.0.tar.gz`](https://raw.githubusercontent.com/sleepimon/icerci/main/downloads/survCER_0.1.0.tar.gz).
+Download [`survCER_0.1.0.tar.gz`](https://raw.githubusercontent.com/sleepimon/survCER/main/downloads/survCER_0.1.0.tar.gz).
 Run the following commands in R from the folder containing the archive.
 
 ```r
@@ -46,9 +44,9 @@ library(survCER)
 
 ### Reproducing earlier analyses
 
-The [`wenpu` branch](https://github.com/sleepimon/icerci/tree/wenpu)
+The [`wenpu` branch](https://github.com/sleepimon/survCER/tree/wenpu)
 preserves the source before the rename, including Wenpu Ma’s original
-[`icerci` 0.1.0 archive](https://raw.githubusercontent.com/sleepimon/icerci/wenpu/downloads/icerci_0.1.0.tar.gz).
+[`icerci` 0.1.0 archive](https://raw.githubusercontent.com/sleepimon/survCER/wenpu/downloads/icerci_0.1.0.tar.gz).
 To switch from `icerci` to `survCER`, start a fresh R session and use
 `library(survCER)`. The function names and arguments are unchanged.
 

@@ -3,7 +3,7 @@ message: "If you use this software, please cite it as below."
 title: "survCER: Statistical Inference for Cost-Effectiveness Ratios with Censored Survival Data"
 version: 0.1.0
 license: MIT
-repository-code: "https://github.com/sleepimon/icerci"
+repository-code: "https://github.com/sleepimon/survCER"
 authors:
   - family-names: Ma
     given-names: Wenpu
