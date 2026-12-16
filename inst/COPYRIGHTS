@@ -1,0 +1,27 @@
+survCER copyright and license
+-----------------------------
+
+Copyright (c) 2026 Wenpu Ma, Gengsheng Qin and Chi-Kuang Yeh.
+The package code is distributed under the MIT license.
+
+Third-party test data
+---------------------
+
+The file tests/testthat/fixtures/ccostr_hcost.rds contains one record per
+simulated participant, aggregated from the hcost data distributed with the
+R package ccostr. It also contains two reference estimates computed with
+ccostr for a horizon of 1,461 days.
+
+The original hcost data accompany the article by Shuai Chen, Jennifer
+Rolfes and Hongwei Zhao (2015), "Estimation of mean health care costs and
+incremental cost-effectiveness ratios with possibly censored data",
+The Stata Journal, 15(3), 698-711, software insert st0399.
+https://doi.org/10.1177/1536867X1501500305
+
+The Stata Journal supporting files are copyright (c) StataCorp LLC.
+Reproduction requires credit to the authors and The Stata Journal.
+https://www.stata-journal.com/terms-of-use/
+
+The ccostr package is copyright (c) 2019 Haematology Research Unit - Aalborg
+and is distributed under the MIT license.
+https://github.com/CLINDA-AAU/ccostr

@@ -3,10 +3,12 @@ Type: Package
 Title: Statistical Inference for Cost-Effectiveness Ratios with Censored Survival Data
 Version: 0.1.0
 Authors@R: c(
-    person("Wenpu", "Ma", email = "ella1018ma@gmail.com", role = c("aut", "cre")),
-    person("Gengsheng", "Qin", role = "aut",
+    person("Wenpu", "Ma", email = "ella1018ma@gmail.com",
+           role = c("aut", "cph")),
+    person("Gengsheng", "Qin", role = c("aut", "cph"),
            comment = c(ORCID = "0000-0002-8058-3124")),
-    person("Chi-Kuang", "Yeh", role = "aut",
+    person("Chi-Kuang", "Yeh", email = "cyeh@gsu.edu",
+           role = c("aut", "cre", "cph"),
            comment = c(ORCID = "0000-0001-7057-2096"))
     )
 Description: Point estimates and influence-function based normal-approximation
@@ -22,6 +24,7 @@ Description: Point estimates and influence-function based normal-approximation
     denominator. A data generator reproducing the simulation design of the
     accompanying paper is included.
 License: MIT + file LICENSE
+Copyright: See file COPYRIGHTS for the package and third-party test data.
 Encoding: UTF-8
 Depends: R (>= 3.6.0)
 Imports:

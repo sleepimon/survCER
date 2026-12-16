@@ -22,6 +22,8 @@ Gengsheng Qin (Georgia State University)
 Chi-Kuang Yeh (Georgia State University)
 [![ORCID 0000-0001-7057-2096](https://img.shields.io/badge/ORCID-0000--0001--7057--2096-A6CE39?logo=orcid)](https://orcid.org/0000-0001-7057-2096)
 
+**Package maintainer** — Chi-Kuang Yeh ([cyeh@gsu.edu](mailto:cyeh@gsu.edu))
+
 ## Installation
 
 ### Install from GitHub
@@ -200,6 +202,14 @@ of the Stata `hcost` command) on its example data.
 ```r
 citation("survCER")
 ```
+
+## License and test data
+
+Copyright © 2026 Wenpu Ma, Gengsheng Qin and Chi-Kuang Yeh.
+The package code is available under the [MIT license](LICENSE).
+The simulated `hcost` data used for validation come from Shuai Chen,
+Jennifer Rolfes and Hongwei Zhao (2015), *The Stata Journal*, via
+`ccostr`. See the [third-party notices](inst/COPYRIGHTS) for details.
 
 ## Source layout
 

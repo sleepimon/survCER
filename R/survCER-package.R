@@ -10,6 +10,13 @@
 #'     simulation study of the accompanying paper.
 #' }
 #'
+#' @author
+#' The authors and copyright holders are Wenpu Ma,
+#' Gengsheng Qin (\href{https://orcid.org/0000-0002-8058-3124}{ORCID})
+#' and Chi-Kuang Yeh (\href{https://orcid.org/0000-0001-7057-2096}{ORCID}).
+#'
+#' Chi-Kuang Yeh maintains the package and can be reached at
+#' \email{cyeh@gsu.edu}.
 #' @keywords internal
 #' @importFrom survival survfit Surv
 #' @importFrom stats qnorm var pnorm runif rexp rnorm uniroot setNames

@@ -16,6 +16,12 @@ authors:
     given-names: Chi-Kuang
     orcid: "https://orcid.org/0000-0001-7057-2096"
     affiliation: Georgia State University
+contact:
+  - family-names: Yeh
+    given-names: Chi-Kuang
+    email: cyeh@gsu.edu
+    orcid: "https://orcid.org/0000-0001-7057-2096"
+    affiliation: Georgia State University
 keywords:
   - cost-effectiveness analysis
   - ICER

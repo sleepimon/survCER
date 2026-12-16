@@ -25,14 +25,11 @@ Useful links:
 
 }
 \author{
-\strong{Maintainer}: Wenpu Ma \email{ella1018ma@gmail.com}
+The authors and copyright holders are Wenpu Ma,
+Gengsheng Qin (\href{https://orcid.org/0000-0002-8058-3124}{ORCID})
+and Chi-Kuang Yeh (\href{https://orcid.org/0000-0001-7057-2096}{ORCID}).
 
-Authors:
-\itemize{
-  \item Wenpu Ma \email{ella1018ma@gmail.com}
-  \item Gengsheng Qin (\href{https://orcid.org/0000-0002-8058-3124}{ORCID})
-  \item Chi-Kuang Yeh (\href{https://orcid.org/0000-0001-7057-2096}{ORCID})
-}
-
+Chi-Kuang Yeh maintains the package and can be reached at
+\email{cyeh@gsu.edu}.
 }
 \keyword{internal}
