@@ -2,7 +2,11 @@ bibentry(
   bibtype  = "Manual",
   header   = "To cite the survCER package in publications, please use:",
   title    = "{survCER}: Statistical Inference for Cost-Effectiveness Ratios with Censored Survival Data",
-  author   = c(person("Wenpu", "Ma"), person("Gengsheng", "Qin"), person("Chi-Kuang", "Yeh")),
+  author   = c(
+    person("Wenpu", "Ma"),
+    person("Gengsheng", "Qin", comment = c(ORCID = "0000-0002-8058-3124")),
+    person("Chi-Kuang", "Yeh", comment = c(ORCID = "0000-0001-7057-2096"))
+  ),
   year     = "2026",
   note     = "R package version 0.1.0",
   url      = "https://github.com/sleepimon/survCER",

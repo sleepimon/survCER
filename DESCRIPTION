@@ -4,8 +4,10 @@ Title: Statistical Inference for Cost-Effectiveness Ratios with Censored Surviva
 Version: 0.1.0
 Authors@R: c(
     person("Wenpu", "Ma", email = "ella1018ma@gmail.com", role = c("aut", "cre")),
-    person("Gengsheng", "Qin", role = "aut"),
-    person("Chi-Kuang", "Yeh", role = "aut")
+    person("Gengsheng", "Qin", role = "aut",
+           comment = c(ORCID = "0000-0002-8058-3124")),
+    person("Chi-Kuang", "Yeh", role = "aut",
+           comment = c(ORCID = "0000-0001-7057-2096"))
     )
 Description: Point estimates and influence-function based normal-approximation
     confidence intervals for the mean-based incremental cost-effectiveness
@@ -31,6 +33,6 @@ Suggests:
     rmarkdown
 VignetteBuilder: knitr
 Config/testthat/edition: 3
-RoxygenNote: 7.3.1
 URL: https://github.com/sleepimon/survCER
 BugReports: https://github.com/sleepimon/survCER/issues
+Config/roxygen2/version: 8.1.1

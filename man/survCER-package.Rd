@@ -16,13 +16,22 @@ The main user-facing functions are:
     simulation study of the accompanying paper.
 }
 }
+\seealso{
+Useful links:
+\itemize{
+  \item \url{https://github.com/sleepimon/survCER}
+  \item Report bugs at \url{https://github.com/sleepimon/survCER/issues}
+}
+
+}
 \author{
 \strong{Maintainer}: Wenpu Ma \email{ella1018ma@gmail.com}
 
 Authors:
 \itemize{
-  \item Gengsheng Qin
-  \item Chi-Kuang Yeh
+  \item Wenpu Ma \email{ella1018ma@gmail.com}
+  \item Gengsheng Qin (\href{https://orcid.org/0000-0002-8058-3124}{ORCID})
+  \item Chi-Kuang Yeh (\href{https://orcid.org/0000-0001-7057-2096}{ORCID})
 }
 
 }

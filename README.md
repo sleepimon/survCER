@@ -17,9 +17,10 @@ median costs, median survival times and combinations of means and medians.
 Wenpu Ma (Georgia State University)
 
 Gengsheng Qin (Georgia State University)
+[![ORCID 0000-0002-8058-3124](https://img.shields.io/badge/ORCID-0000--0002--8058--3124-A6CE39?logo=orcid)](https://orcid.org/0000-0002-8058-3124)
 
 Chi-Kuang Yeh (Georgia State University)
-[![ORCID](https://img.shields.io/badge/ORCID-0000--0001--7057--2096-A6CE39?logo=orcid.png)](https://orcid.org/0000-0001-7057-2096)
+[![ORCID 0000-0001-7057-2096](https://img.shields.io/badge/ORCID-0000--0001--7057--2096-A6CE39?logo=orcid)](https://orcid.org/0000-0001-7057-2096)
 
 ## Installation
 
