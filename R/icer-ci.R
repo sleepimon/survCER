@@ -44,7 +44,7 @@
 #' Biometrika 87(2):329-343.
 #'
 #' Stute W (1995). The central limit theorem under random censorship.
-#' Annals of Statistics 23(2):422-439.
+#' Annals of Statistics 23(2):422-439. \doi{10.1214/aos/1176324528}
 #'
 #' @examples
 #' set.seed(1)
