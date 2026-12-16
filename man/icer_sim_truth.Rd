@@ -23,7 +23,7 @@ icer_sim_truth(
 \item{terminal_cut}{Terminal cost is charged only for deaths before
 `min(terminal_cut, L)`.}
 
-\item{p}{Parameter list as returned by `icerci:::.default_sim_params()`.}
+\item{p}{Parameter list as returned by `survCER:::.default_sim_params()`.}
 }
 \value{
 Named numeric vector: `R0`, `ACER0`, `ACER1`, `muM0`, `muM1`,

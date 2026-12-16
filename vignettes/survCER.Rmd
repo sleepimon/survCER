@@ -1,18 +1,18 @@
 ---
-title: "Getting started with icerci"
+title: "Getting started with survCER"
 output: rmarkdown::html_vignette
 vignette: >
-  %\VignetteIndexEntry{Getting started with icerci}
+  %\VignetteIndexEntry{Getting started with survCER}
   %\VignetteEngine{knitr::rmarkdown}
   %\VignetteEncoding{UTF-8}
 ---
 
 ```{r setup, include = FALSE}
 knitr::opts_chunk$set(collapse = TRUE, comment = "#>")
-library(icerci)
+library(survCER)
 ```
 
-`icerci` estimates the mean-based incremental cost-effectiveness ratio (ICER)
+`survCER` estimates the mean-based incremental cost-effectiveness ratio (ICER)
 and the arm-specific average cost-effectiveness ratios (ACERs) when survival
 time and cost are right-censored, with influence-function normal confidence
 intervals.

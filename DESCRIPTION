@@ -1,6 +1,6 @@
-Package: icerci
+Package: survCER
 Type: Package
-Title: Influence-Function Confidence Intervals for Cost-Effectiveness Ratios with Censored Data
+Title: Statistical Inference for Cost-Effectiveness Ratios with Censored Survival Data
 Version: 0.1.0
 Authors@R: c(
     person("Wenpu", "Ma", email = "ella1018ma@gmail.com", role = c("aut", "cre")),

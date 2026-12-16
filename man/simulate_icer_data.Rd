@@ -32,7 +32,7 @@ simulate_icer_data(
 `min(terminal_cut, L)`.}
 
 \item{params}{Optional list overriding the cost-distribution parameters;
-see `icerci:::.default_sim_params()`.}
+see `survCER:::.default_sim_params()`.}
 
 \item{latent}{If `TRUE`, also return the latent `T` and `C`.}
 }

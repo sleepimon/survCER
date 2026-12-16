@@ -22,7 +22,7 @@
 #' @param terminal_cut Terminal cost is charged only for deaths before
 #'   `min(terminal_cut, L)`.
 #' @param params Optional list overriding the cost-distribution parameters;
-#'   see `icerci:::.default_sim_params()`.
+#'   see `survCER:::.default_sim_params()`.
 #' @param latent If `TRUE`, also return the latent `T` and `C`.
 #'
 #' @return A data frame with columns `time`, `status`, `cost`, `arm` (0 =
@@ -61,7 +61,7 @@ simulate_icer_data <- function(n0, n1, R0 = 3000, censoring = 0,
 #' True parameter values of the simulation design
 #'
 #' @inheritParams simulate_icer_data
-#' @param p Parameter list as returned by `icerci:::.default_sim_params()`.
+#' @param p Parameter list as returned by `survCER:::.default_sim_params()`.
 #' @return Named numeric vector: `R0`, `ACER0`, `ACER1`, `muM0`, `muM1`,
 #'   `muT0`, `muT1`, `dT`, and the treatment-arm `rate_shift`.
 #' @examples

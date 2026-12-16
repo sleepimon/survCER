@@ -1,5 +1,5 @@
-#' icerci: Influence-Function Confidence Intervals for Cost-Effectiveness
-#' Ratios with Censored Data
+#' survCER: Statistical Inference for Cost-Effectiveness Ratios
+#' with Censored Survival Data
 #'
 #' The main user-facing functions are:
 #' \itemize{

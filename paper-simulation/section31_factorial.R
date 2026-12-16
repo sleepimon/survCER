@@ -1,5 +1,5 @@
 ###############################################################################
-# Section 3.1 factorial simulation (350 settings) -- uses the icerci package.
+# Section 3.1 factorial simulation (350 settings) -- uses the survCER package.
 #
 # Same design, seeds (MASTER_SEED + cell), DGP and RNG call order as
 # final_section31_factorial_IF_rate_shift.R, so every replicate is identical
@@ -8,7 +8,7 @@
 ###############################################################################
 
 suppressPackageStartupMessages({
-  library(icerci)
+  library(survCER)
   library(dplyr)
   library(ggplot2)
 })
@@ -16,7 +16,7 @@ suppressPackageStartupMessages({
 LEVEL <- 0.95
 NSIM <- 1000                 # Use 5 or 10 first, then change to 1000.
 MASTER_SEED <- 20260910
-OUTPUT_DIR <- "section31_factorial_icerci_output"
+OUTPUT_DIR <- "section31_factorial_survCER_output"
 N_CORES <- max(1L, parallel::detectCores() - 1L)
 CACHE_VERSION <- 5L          # package-based run; never reuse script cells
 

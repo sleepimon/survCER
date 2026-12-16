@@ -4,4 +4,5 @@
 .Rproj.user/
 .DS_Store
 *.Rcheck/
+/survCER_*.tar.gz
 /icerci_*.tar.gz

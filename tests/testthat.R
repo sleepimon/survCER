@@ -1,4 +1,4 @@
 library(testthat)
-library(icerci)
+library(survCER)
 
-test_check("icerci")
+test_check("survCER")
