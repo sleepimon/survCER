@@ -26,8 +26,13 @@ icer_sim_truth(
 \item{p}{Parameter list as returned by `survCER:::.default_sim_params()`.}
 }
 \value{
-Named numeric vector: `R0`, `ACER0`, `ACER1`, `muM0`, `muM1`,
-  `muT0`, `muT1`, `dT`, and the treatment-arm `rate_shift`.
+A named numeric vector of nine population values. Suffixes 0 and
+  1 identify the control and treatment arms. The vector contains the ICER
+  (\code{R0}), arm-specific ratios (\code{ACER0}, \code{ACER1}), mean
+  costs (\code{muM0}, \code{muM1}), restricted mean survival times
+  (\code{muT0}, \code{muT1}), the survival gain
+  (\code{dT = muT1 - muT0}) and the amount added to the treatment
+  arm's annual cost rate to attain the target ICER (\code{rate_shift}).
 }
 \description{
 True parameter values of the simulation design

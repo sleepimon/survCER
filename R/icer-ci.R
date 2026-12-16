@@ -35,9 +35,16 @@
 #' @param quiet If `TRUE`, suppress diagnostic warnings (useful inside
 #'   simulation loops).
 #'
-#' @return An object of class `"icer_fit"`. Use [print()], [summary()],
-#'   [coef()] and [confint()] on it. Components include `icer` and `acer`
-#'   (lists of estimation components) and `arms` (per-arm diagnostics).
+#' @return A list of class \code{icer_fit}. The \code{icer} component
+#'   contains the incremental ratio, cost and survival differences, and
+#'   quantities used to compute confidence intervals. The \code{acer}
+#'   component contains the separate \code{control} and \code{treated}
+#'   estimates. The \code{arms} data frame gives one row of diagnostics
+#'   per arm. The remaining components record the group labels (\code{groups}),
+#'   horizon (\code{tau}), confidence level (\code{level}) and original
+#'   \code{call}. Use \code{coef()} for the three point estimates and
+#'   \code{confint()} for their intervals.
+#' @seealso \link{icer-methods} for extracting and summarizing estimates.
 #'
 #' @references
 #' Bang H, Tsiatis AA (2000). Estimating medical costs with censored data.
@@ -123,7 +130,14 @@ icer_ci <- function(data = NULL, time, status, cost, arm, tau,
 #' @inheritParams icer_ci
 #' @param time,status,cost Column names in `data`, or vectors when
 #'   `data = NULL`.
-#' @return An object of class `"acer_fit"`.
+#' @return A list of class \code{acer_fit}. The \code{acer} component
+#'   contains the average cost-effectiveness ratio, estimated mean cost,
+#'   restricted mean survival time and quantities used for the confidence
+#'   interval. The \code{arm} component is a one-row data frame of
+#'   diagnostics. The list also stores \code{tau}, \code{level} and the
+#'   original \code{call}. Use \code{coef()} for the point estimate and
+#'   \code{confint()} for its interval.
+#' @seealso \link{icer-methods} for extracting estimates and intervals.
 #' @examples
 #' set.seed(2)
 #' d <- simulate_icer_data(n0 = 200, n1 = 200, R0 = 3000, censoring = 0.1)

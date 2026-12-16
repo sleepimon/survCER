@@ -25,8 +25,9 @@ Useful links:
 
 }
 \author{
-The authors and copyright holders are Wenpu Ma,
-Gengsheng Qin (\href{https://orcid.org/0000-0002-8058-3124}{ORCID})
+The authors are Wenpu Ma,
+Gengsheng Qin (\email{gqin@gsu.edu},
+\href{https://orcid.org/0000-0002-8058-3124}{ORCID})
 and Chi-Kuang Yeh (\href{https://orcid.org/0000-0001-7057-2096}{ORCID}).
 
 Chi-Kuang Yeh maintains the package and can be reached at

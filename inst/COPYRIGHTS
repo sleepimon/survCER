@@ -2,7 +2,9 @@ survCER copyright and license
 -----------------------------
 
 Copyright (c) 2026 Wenpu Ma, Gengsheng Qin and Chi-Kuang Yeh.
-The package code is distributed under the MIT license.
+The survCER code is distributed under the GNU General Public License,
+version 3 only (GPL-3).
+https://www.gnu.org/licenses/gpl-3.0.html
 
 Third-party test data
 ---------------------

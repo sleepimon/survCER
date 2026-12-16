@@ -21,7 +21,13 @@ acer_ci(data = NULL, time, status, cost, tau, level = 0.95, quiet = FALSE)
 simulation loops).}
 }
 \value{
-An object of class `"acer_fit"`.
+A list of class \code{acer_fit}. The \code{acer} component
+  contains the average cost-effectiveness ratio, estimated mean cost,
+  restricted mean survival time and quantities used for the confidence
+  interval. The \code{arm} component is a one-row data frame of
+  diagnostics. The list also stores \code{tau}, \code{level} and the
+  original \code{call}. Use \code{coef()} for the point estimate and
+  \code{confint()} for its interval.
 }
 \description{
 Estimates \eqn{\mu^M / \mu^T} (mean cost per unit of restricted mean
@@ -33,4 +39,7 @@ accompanying paper). See [icer_ci()] for the data requirements.
 set.seed(2)
 d <- simulate_icer_data(n0 = 200, n1 = 200, R0 = 3000, censoring = 0.1)
 acer_ci(d[d$arm == 0, ], "time", "status", "cost", tau = 30)
+}
+\seealso{
+\link{icer-methods} for extracting estimates and intervals.
 }

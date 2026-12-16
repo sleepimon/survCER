@@ -32,18 +32,59 @@
 \method{print}{acer_fit}(x, digits = 4, ...)
 }
 \arguments{
-\item{object, x}{A fitted object from [icer_ci()] or [acer_ci()].}
+\item{object, x}{A fit from \code{\link{icer_ci}()} or \code{\link{acer_ci}()}.
+The print method for a two-arm summary accepts \code{summary(fit)}.}
 
 \item{...}{Unused.}
 
-\item{parm}{For `icer_fit`: any of `"ICER"`, `"ACER_control"`,
-`"ACER_treated"`. Defaults to all.}
+\item{parm}{For a two-arm fit, select rows of the confidence interval
+matrix by name or position. The default returns all three ratios.
+A single-arm fit always returns the ACER interval and ignores \code{parm}.}
 
 \item{level}{Confidence level. The interval is recomputed from the stored
 components, so any level can be requested without refitting.}
 
 \item{digits}{Number of significant digits to print.}
 }
+\value{
+\describe{
+  \item{\code{coef()}}{A named numeric vector of point estimates. A
+    two-arm fit returns \code{ICER}, \code{ACER_control} and
+    \code{ACER_treated}, in that order. A single-arm fit returns
+    one value named \code{ACER}.}
+  \item{\code{confint()}}{A numeric matrix with one row per requested
+    ratio and two columns giving the lower and upper confidence limits
+    at the requested \code{level}. Selecting one ratio still returns
+    a one-row matrix.}
+  \item{\code{summary()}}{For a two-arm fit, a list of class
+    \code{summary.icer_fit}. The \code{ratios} matrix contains estimates
+    and confidence limits. The \code{increments} data frame gives the
+    treatment-minus-control differences in mean cost and restricted mean
+    survival time, their standard errors, z statistics and p-values.
+    The \code{arms} data frame contains per-arm estimates and diagnostics.
+    The list also includes \code{tau}, \code{level}, \code{groups}
+    and the original \code{call}.}
+  \item{\code{as.data.frame()}}{For a two-arm fit, a three-row data
+    frame with one row per ratio. The columns are \code{parameter},
+    \code{estimate}, \code{lower}, \code{upper}, \code{level} and
+    \code{tau}. The interval limits use the level set when fitting.}
+  \item{\code{print()}}{Displays the fit or two-arm summary and
+    returns the input object invisibly.}
+}
+}
 \description{
 Methods for icer_fit and acer_fit objects
+}
+\examples{
+set.seed(2026)
+d <- simulate_icer_data(300, 300, censoring = 0.30)
+fit <- icer_ci(d, "time", "status", "cost", "arm", tau = 30)
+coef(fit)
+confint(fit, parm = "ICER", level = 0.90)
+summary(fit)$increments
+as.data.frame(fit)
+
+a <- acer_ci(d[d$arm == 1, ], "time", "status", "cost", tau = 30)
+coef(a)
+confint(a)
 }

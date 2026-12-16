@@ -16,7 +16,7 @@ median costs, median survival times and combinations of means and medians.
 
 Wenpu Ma (Georgia State University)
 
-Gengsheng Qin (Georgia State University)
+Gengsheng Qin (Georgia State University) · [gqin@gsu.edu](mailto:gqin@gsu.edu)
 [![ORCID 0000-0002-8058-3124](https://img.shields.io/badge/ORCID-0000--0002--8058--3124-A6CE39?logo=orcid)](https://orcid.org/0000-0002-8058-3124)
 
 Chi-Kuang Yeh (Georgia State University)
@@ -206,7 +206,9 @@ citation("survCER")
 ## License and test data
 
 Copyright © 2026 Wenpu Ma, Gengsheng Qin and Chi-Kuang Yeh.
-The package code is available under the [MIT license](LICENSE).
+The `survCER` code is licensed under the [GNU General Public License,
+version 3 only (GPL-3)](LICENSE).
+
 The simulated `hcost` data used for validation come from Shuai Chen,
 Jennifer Rolfes and Hongwei Zhao (2015), *The Stata Journal*, via
 `ccostr`. See the [third-party notices](inst/COPYRIGHTS) for details.

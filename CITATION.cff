@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
 title: "survCER: Statistical Inference for Cost-Effectiveness Ratios with Censored Survival Data"
 version: 0.1.0
-license: MIT
+license: GPL-3.0-only
 repository-code: "https://github.com/sleepimon/survCER"
 authors:
   - family-names: Ma
@@ -10,6 +10,7 @@ authors:
     affiliation: Georgia State University
   - family-names: Qin
     given-names: Gengsheng
+    email: gqin@gsu.edu
     orcid: "https://orcid.org/0000-0002-8058-3124"
     affiliation: Georgia State University
   - family-names: Yeh

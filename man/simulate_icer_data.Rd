@@ -37,9 +37,14 @@ see `survCER:::.default_sim_params()`.}
 \item{latent}{If `TRUE`, also return the latent `T` and `C`.}
 }
 \value{
-A data frame with columns `time`, `status`, `cost`, `arm` (0 =
-  control, 1 = treated), with attribute `"truth"` holding the true ICER,
-  ACERs, mean costs and restricted mean survival times.
+A data frame with one row per simulated participant. It contains
+  observed follow-up (\code{time}), a completion indicator (\code{status},
+  1 for death or follow-up through \code{L}, 0 for earlier censoring),
+  accumulated \code{cost} and \code{arm} (0 for control, 1 for treatment).
+  With \code{latent = TRUE}, the additional columns \code{T} and \code{C}
+  give survival time truncated at \code{L} and censoring time.
+  The \code{"truth"} attribute holds the named vector returned by
+  \code{\link{icer_sim_truth}()}.
 }
 \description{
 Data-generating mechanism of the simulation study in the accompanying

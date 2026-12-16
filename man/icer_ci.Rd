@@ -35,9 +35,15 @@ and the second sorted unique value otherwise.}
 simulation loops).}
 }
 \value{
-An object of class `"icer_fit"`. Use [print()], [summary()],
-  [coef()] and [confint()] on it. Components include `icer` and `acer`
-  (lists of estimation components) and `arms` (per-arm diagnostics).
+A list of class \code{icer_fit}. The \code{icer} component
+  contains the incremental ratio, cost and survival differences, and
+  quantities used to compute confidence intervals. The \code{acer}
+  component contains the separate \code{control} and \code{treated}
+  estimates. The \code{arms} data frame gives one row of diagnostics
+  per arm. The remaining components record the group labels (\code{groups}),
+  horizon (\code{tau}), confidence level (\code{level}) and original
+  \code{call}. Use \code{coef()} for the three point estimates and
+  \code{confint()} for their intervals.
 }
 \description{
 Estimates the mean-based incremental cost-effectiveness ratio
@@ -80,4 +86,7 @@ Biometrika 87(2):329-343.
 
 Stute W (1995). The central limit theorem under random censorship.
 Annals of Statistics 23(2):422-439. \doi{10.1214/aos/1176324528}
+}
+\seealso{
+\link{icer-methods} for extracting and summarizing estimates.
 }

@@ -1,5 +1,6 @@
 ^data-raw$
 ^CITATION\.cff$
+^LICENSE$
 ^README\.md$
 ^\.github$
 ^.*\.Rproj$
