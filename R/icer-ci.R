@@ -26,10 +26,14 @@
 #' cost record that straddles `tau`). Subjects with `time >= tau` are
 #' treated as fully observed on \eqn{[0, \tau]}.
 #'
-#' @param data A data frame with one row per subject. If `NULL`, `time`,
-#'   `status`, `cost` and `arm` are taken to be vectors.
-#' @param time,status,cost,arm Column names (character) in `data`, or
+#' @param data A data frame with one row per subject. If \code{NULL},
+#'   supply the analysis variables as vectors of equal length.
+#' @param time,cost,arm Column names (character) in `data`, or
 #'   vectors of equal length when `data = NULL`.
+#' @param status Column name in \code{data} or a vector when \code{data = NULL}.
+#'   Use 0 for censoring and 1 for an observed event. For factors, the
+#'   labels \code{"0"} and \code{"1"} determine the status regardless of
+#'   the order of the levels.
 #' @param tau Restriction horizon (positive number, same units as `time`).
 #' @param treated The value of `arm` that identifies the treatment (new)
 #'   group. Defaults to `1` for 0/1 coding, the second level for factors,
@@ -133,7 +137,7 @@ icer_ci <- function(data = NULL, time, status, cost, arm, tau,
 #' See \code{\link{icer_ci}()} for the data requirements.
 #'
 #' @inheritParams icer_ci
-#' @param time,status,cost Column names in `data`, or vectors when
+#' @param time,cost Column names in `data`, or vectors when
 #'   `data = NULL`.
 #' @return A list of class \code{acer_fit}. The \code{acer} component
 #'   contains the average cost-effectiveness ratio, estimated mean cost,
@@ -188,6 +192,8 @@ acer_ci <- function(data = NULL, time, status, cost, tau,
   if (n == 0L) stop("No observations.", call. = FALSE)
   if (any(lengths(out) != n)) stop("All inputs must have the same length.", call. = FALSE)
 
+  # Read 0/1 labels before validation. Integer factor codes depend on level order.
+  if (is.factor(out$status)) out$status <- as.character(out$status)
   nas <- Reduce(`|`, lapply(out, is.na))
   if (any(nas)) {
     stop(sum(nas), " row(s) have missing values in the analysis variables. ",

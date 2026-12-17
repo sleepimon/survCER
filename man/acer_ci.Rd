@@ -7,11 +7,16 @@
 acer_ci(data = NULL, time, status, cost, tau, level = 0.95, quiet = FALSE)
 }
 \arguments{
-\item{data}{A data frame with one row per subject. If `NULL`, `time`,
-`status`, `cost` and `arm` are taken to be vectors.}
+\item{data}{A data frame with one row per subject. If \code{NULL},
+supply the analysis variables as vectors of equal length.}
 
-\item{time, status, cost}{Column names in `data`, or vectors when
+\item{time, cost}{Column names in `data`, or vectors when
 `data = NULL`.}
+
+\item{status}{Column name in \code{data} or a vector when \code{data = NULL}.
+Use 0 for censoring and 1 for an observed event. For factors, the
+labels \code{"0"} and \code{"1"} determine the status regardless of
+the order of the levels.}
 
 \item{tau}{Restriction horizon (positive number, same units as `time`).}
 
