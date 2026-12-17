@@ -259,6 +259,14 @@ regression, see [`NetBenReg`](https://github.com/shuaichencode/NetBenReg).
 - [x] Compare the estimated mean medical costs with those obtained using
   [`ccostr`](https://github.com/CLINDA-AAU/ccostr) on the simulated
   `hcost` data of Chen, Rolfes and Zhao (2015).
+- [ ] Stop estimation when all patients in a treatment group are censored
+  before $\tau$, even when `quiet = TRUE`.
+- [ ] Report that the target ICER is undefined when the two groups have
+  the same restricted mean survival time in `icer_sim_truth()`.
+- [ ] Extend the search for the censoring rate in `simulate_icer_data()`
+  to accommodate high censoring proportions, e.g., `censoring = 0.99`.
+- [ ] Check that the confidence level is strictly between 0 and 1 in
+  `confint()` and `summary()`, as in `acer_ci()` and `icer_ci()`.
 - [ ] Extend `acer_ci()` and `icer_ci()` to the Median–Median,
   Median–Mean and Mean–Median cases.
 - [ ] Add two arguments, `cost_stat` and `surv_stat`, to specify the
