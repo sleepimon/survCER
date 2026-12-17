@@ -58,7 +58,7 @@ mean medical cost and the restricted mean survival time (RMST) by
 
 $$
 \mu_{M,k}=E(M_k), \qquad
-\mu_{T,k}=E\{\min(T_k,\tau)\}=\int_0^\tau S_k(t)\,dt,
+\mu_{T,k}=E\left\lbrace\min(T_k,\tau)\right\rbrace=\int_0^\tau S_k(t)\thinspace dt,
 $$
 
 respectively, where $S_k(t)$ is the survival function for treatment $k$.
