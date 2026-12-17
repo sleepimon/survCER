@@ -17,13 +17,3 @@ bibentry(
     "https://github.com/sleepimon/survCER"
   )
 )
-
-# Replace with the published article once available, and keep both entries:
-# bibentry(
-#   bibtype = "Article",
-#   header  = "For the methodology, please also cite:",
-#   title   = "...",
-#   author  = c(person("Wenpu", "Ma"), person("Gengsheng", "Qin"), person("Chi-Kuang", "Yeh")),
-#   journal = "Statistics in Medicine",
-#   year    = "20XX", volume = "", pages = "", doi = ""
-# )

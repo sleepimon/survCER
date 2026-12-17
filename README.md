@@ -239,13 +239,14 @@ is undefined.
 
 ## Numerical studies
 
-You may download the [R code for the simulation study](paper-simulation/section31_factorial.R).
-In the
-[tests](tests/testthat), we compare the influence functions computed
+You may download the [R code](paper-simulation/section31_factorial.R) to
+study the coverage probabilities of the confidence intervals for the
+ACER and ICER under 350 settings.
+
+In the [tests](tests/testthat), we compare the influence functions computed
 using the vectorized code with those obtained by evaluating the sums
-term by term. We also compare the estimates and confidence intervals
-with those from the original simulation program using the same random
-numbers.
+term by term. For fixed random seeds, we also compare the estimates and
+confidence intervals with the [reference values](tests/testthat/fixtures/original_script_results.rds).
 
 For related work on censored medical costs, see the Stata command
 `hcost` of Chen, Rolfes and Zhao (2015) and its R implementation

@@ -1,9 +1,9 @@
 #' Simulate two-arm censored cost-effectiveness data
 #'
-#' Data-generating mechanism of the simulation study in the accompanying
-#' paper. In arm \eqn{k}, survival is exponential with rate
-#' \eqn{\lambda_k}, truncated at `L`; censoring is exponential with a rate
-#' calibrated so that the expected censoring proportion equals `censoring`.
+#' In arm \eqn{k}, survival time follows an exponential distribution with
+#' rate \eqn{\lambda_k}. Follow-up ends at death, censoring or the time
+#' horizon \code{L}, whichever comes first. The exponential censoring rate
+#' in each arm is chosen to give the specified censoring proportion.
 #' Cost is
 #' \deqn{M = M_{init} + b \cdot X + d \cdot 1\{\Delta = 1, T \le \min(t_c, L)\}}
 #' with log-normal initial cost \eqn{M_{init}}, uniform annual cost rate
@@ -11,8 +11,8 @@
 #' attained exactly by shifting the treatment arm's annual cost rate
 #' (which keeps every cost positive).
 #'
-#' With the default arguments and the same seed, the draws are identical to
-#' those of the paper's simulation script (control arm generated first).
+#' The control arm is generated first. Use \code{set.seed()} before
+#' calling \code{simulate_icer_data()} to reproduce a simulated data set.
 #'
 #' @param n0,n1 Sample sizes of the control and treatment arms.
 #' @param R0 Target (true) ICER.
@@ -123,7 +123,7 @@ icer_sim_truth <- function(R0, lambda0 = 0.10, lambda1 = 0.05, L = 30,
   stats::uniroot(f, interval = c(0, 100 / L), tol = 1e-12)$root
 }
 
-# Same RNG call order as generate_cost_data() in the paper's script.
+# Keep the draw order fixed so seeded simulations remain reproducible.
 .gen_arm <- function(n, lambda, q, M0_params, b_params, d_params, L,
                      terminal_cut, rate_shift) {
   T_raw <- stats::rexp(n, lambda)

@@ -1,14 +1,14 @@
 # Core computations on prepared arms. Internal. These return every
 # component needed to rebuild the CI at any level (see .ratio_ci()).
 
-# CI endpoints (num +/- z * se_num) / denom_bc, as in the manuscript.
+# Order the interval endpoints even when the denominator is negative.
 .ratio_ci <- function(num, se_num, denom_bc, level) {
   z <- stats::qnorm(1 - (1 - level) / 2)
   endpoints <- (num + c(-1, 1) * z * se_num) / denom_bc
   c(lower = min(endpoints), upper = max(endpoints))
 }
 
-# Two-arm mean-based ICER, Section 3.1.
+# Two-arm mean-based ICER.
 .icer_core <- function(arm0, arm1) {
   n0 <- arm0$n; n1 <- arm1$n; N <- n0 + n1
 
@@ -28,7 +28,7 @@
   sigma2_0 <- stats::var(gM0 - R0_hat * if0$gT)
   sigma2_1 <- stats::var(gM1 - R0_hat * if1$gT)
 
-  # Equal- and unequal-n forms with the manuscript's N^{-1/2} correction.
+  # Scale the finite-sample correction by the sample size in each arm.
   if (n0 == n1) {
     se_num <- sqrt((sigma2_0 + sigma2_1) / n0)
     denom_bc <- dmuT + (if0$mu_k0 - if1$mu_k0) / sqrt(n0)
@@ -53,7 +53,7 @@
        n0 = n0, n1 = n1)
 }
 
-# Single-arm ACER = muM / muT, Section 3.1 Eq. (5) and "CI1".
+# Single-arm ACER = muM / muT.
 .acer_core <- function(arm) {
   n <- arm$n
   muM_hat <- arm$muM

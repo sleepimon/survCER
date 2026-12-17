@@ -1,9 +1,7 @@
 ###############################################################################
-# Section 3.1 factorial simulation (350 settings) -- uses the survCER package.
+# Evaluate ICER and ACER interval coverage under 350 simulation settings.
 #
-# Same design, seeds (MASTER_SEED + cell), DGP and RNG call order as
-# final_section31_factorial_IF_rate_shift.R, so every replicate is identical
-# to that script; the package's test suite checks this equivalence.
+# Each setting uses MASTER_SEED + cell so it can be run independently.
 # This folder is excluded from the package build (.Rbuildignore).
 ###############################################################################
 
@@ -121,7 +119,7 @@ replicate_results <- bind_rows(all_results)
 write.csv(replicate_results, file.path(OUTPUT_DIR, "replicate_results.csv"), row.names = FALSE)
 
 ###############################################################################
-# 8. Summary tables -- unchanged
+# Summary tables
 ###############################################################################
 
 summary_results <- replicate_results %>%
@@ -155,7 +153,7 @@ summary_results <- replicate_results %>%
 write.csv(summary_results, file.path(OUTPUT_DIR, "summary_results.csv"), row.names = FALSE)
 
 ###############################################################################
-# 9. Figures -- unchanged
+# Figures
 ###############################################################################
 
 regular_summary <- summary_results %>% filter(family == "Regular") %>%

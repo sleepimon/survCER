@@ -1,5 +1,6 @@
 # survCER 0.1.0
 
-* Initial version: `icer_ci()`, `acer_ci()`, `simulate_icer_data()`,
-  `icer_sim_truth()`; influence-function normal CIs from Section 3.1 of
-  the accompanying paper.
+* `icer_ci()` and `acer_ci()` estimate mean-based cost-effectiveness ratios
+  and construct normal confidence intervals using influence functions.
+* `simulate_icer_data()` generates two-arm cost and survival data.
+  `icer_sim_truth()` computes the corresponding population parameters.

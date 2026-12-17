@@ -30,10 +30,12 @@ A list of class \code{acer_fit}. The \code{acer} component
   \code{confint()} for its interval.
 }
 \description{
-Estimates \eqn{\mu^M / \mu^T} (mean cost per unit of restricted mean
-survival) for a single group, with the influence-function normal CI of
-Section 3.1 (Eq. 5 and the display following Theorem 1 of the
-accompanying paper). See [icer_ci()] for the data requirements.
+Estimates the average cost-effectiveness ratio \eqn{\mu^M / \mu^T}
+for a single group by dividing the estimated mean cost by the estimated
+restricted mean survival time. The normal confidence interval uses the
+influence functions of both estimators to account for their correlation
+and applies a finite-sample correction to the denominator.
+See \code{\link{icer_ci}()} for the data requirements.
 }
 \examples{
 set.seed(2)

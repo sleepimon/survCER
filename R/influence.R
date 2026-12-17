@@ -1,7 +1,5 @@
 # Influence functions for the KM restricted mean (Stute) and the
 # Bang-Tsiatis mean cost, in prefix/suffix-sum form. Internal.
-# Formulas are identical to the Section 3.1 simulation script; see the
-# derivation comments there.
 
 compute_gT_fast <- function(arm) {
   X <- arm$X; Delta <- arm$Delta; cens <- arm$cens; n <- arm$n

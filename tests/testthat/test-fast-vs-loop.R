@@ -1,6 +1,5 @@
-# The vectorized influence functions must agree with the term-by-term loop
-# implementation of the note's formulas (tolerance covers summation-order
-# round-off only).
+# Allow for rounding differences when the vectorized and loop implementations
+# sum the same terms in different orders.
 
 check_case <- function(X, Delta, M, tol = 1e-4) {
   muM <- bt_mean_cost_loop(X, Delta, M)

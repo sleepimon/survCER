@@ -53,11 +53,14 @@ arm \eqn{k} (Bang-Tsiatis inverse-probability-of-censoring weighted
 estimator) and \eqn{\mu^T_k} the restricted mean survival time
 (Kaplan-Meier). The confidence interval is
 \deqn{\frac{\hat\Delta_M \pm z_{1-\alpha/2}\,\widehat{SE}}{\hat\Delta_T + \hat c / \sqrt{N}}}{(dM +/- z * SE) / (dT + c / sqrt(N))}
-where \eqn{\widehat{SE}} is the plug-in influence-function standard error
-of \eqn{\hat\Delta_M - R_0\hat\Delta_T} and \eqn{\hat c} the estimated
-finite-sample bias term of the Kaplan-Meier influence function (Section
-3.1 of the accompanying paper). The arm-specific ACERs are returned as
-well (see [acer_ci()]).
+where \eqn{\hat\Delta_M} and \eqn{\hat\Delta_T} are the treatment-minus-control
+differences in estimated mean cost and restricted mean survival time.
+The standard error \eqn{\widehat{SE}} of
+\eqn{\hat\Delta_M - R_0\hat\Delta_T} is estimated using the influence
+functions of both estimators. The finite-sample correction
+\eqn{\hat c / \sqrt{N}} is computed from the Kaplan-Meier influence
+functions in the two arms, where \eqn{N} is the total sample size.
+The function also returns the ACER for each arm (see \code{\link{acer_ci}()}).
 }
 \section{Data requirements}{
 

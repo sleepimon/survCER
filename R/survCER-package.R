@@ -1,13 +1,17 @@
 #' survCER: Statistical Inference for Cost-Effectiveness Ratios
 #' with Censored Survival Data
 #'
-#' The main user-facing functions are:
+#' The package provides four functions.
 #' \itemize{
-#'   \item [icer_ci()]: two-arm mean-based ICER with its bias-corrected
-#'     influence-function normal CI, plus both arm-specific ACERs.
-#'   \item [acer_ci()]: average cost-effectiveness ratio for a single arm.
-#'   \item [simulate_icer_data()]: the data-generating mechanism used in the
-#'     simulation study of the accompanying paper.
+#'   \item \code{\link{icer_ci}()} estimates the incremental cost-effectiveness
+#'     ratio (ICER) and both arm-specific average cost-effectiveness ratios
+#'     (ACERs), with confidence intervals.
+#'   \item \code{\link{acer_ci}()} estimates the ACER and its confidence
+#'     interval for one arm.
+#'   \item \code{\link{simulate_icer_data}()} generates cost and survival
+#'     data for two arms with a specified ICER and censoring proportion.
+#'   \item \code{\link{icer_sim_truth}()} computes the population values
+#'     of the ratios, mean costs and restricted mean survival times.
 #' }
 #'
 #' @author
@@ -23,5 +27,5 @@
 #' @importFrom stats qnorm var pnorm runif rexp rnorm uniroot setNames
 "_PACKAGE"
 
-# Numerical floor used throughout (identical to the simulation script).
+# Numerical tolerance for near-zero denominators.
 .EPS <- 1e-10

@@ -20,8 +20,8 @@ Description: Point estimates and influence-function based normal-approximation
     by the plug-in influence functions of both estimators, including the
     Stute (1995) <doi:10.1214/aos/1176324528> survival influence function.
     The confidence interval includes a finite-sample correction to the
-    denominator. A data generator reproducing the simulation design of the
-    accompanying paper is included.
+    denominator. Users can simulate cost and survival data for two treatment
+    groups with a specified ICER and censoring proportion.
 License: GPL-3
 Copyright: See file COPYRIGHTS for the package and third-party test data.
 Encoding: UTF-8

@@ -1,6 +1,5 @@
-# Loop-based reference implementations of the Section 3.1 formulas, written
-# term by term from the note (order-corrected KM evaluation). Used only to
-# check the vectorized package code. Ported from .validate_fast_implementation().
+# Evaluate the estimators and influence functions term by term to check
+# the vectorized implementation. Evaluate KM curves in subject order.
 
 ref_eps <- 1e-10
 
