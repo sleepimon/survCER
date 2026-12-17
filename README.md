@@ -1,231 +1,299 @@
-# survCER
-
-**Statistical Inference for Cost-Effectiveness Ratios with Censored Survival Data**
-
-`survCER` estimates cost-effectiveness ratios and their confidence intervals
-when medical costs and survival times are right-censored. **Version 0.1.0
-supports Mean–Mean only.** [Planned extensions](#planned-extensions) cover
-median costs, median survival times and combinations of means and medians.
-
-| Question | Ratio | Function |
-| --- | --- | --- |
-| What is the average cost per unit of restricted mean survival in one arm? | Average cost-effectiveness ratio (ACER) | `acer_ci()` |
-| What is the additional cost per unit of restricted mean survival gained between two arms? | Incremental cost-effectiveness ratio (ICER) | `icer_ci()` |
-
-**Authors**
-
-Wenpu Ma (Georgia State University)
-
-Gengsheng Qin (Georgia State University) · [gqin@gsu.edu](mailto:gqin@gsu.edu)
-[![ORCID 0000-0002-8058-3124](https://img.shields.io/badge/ORCID-0000--0002--8058--3124-A6CE39?logo=orcid)](https://orcid.org/0000-0002-8058-3124)
-
+survCER: Statistical inference for cost-effectiveness ratios with censored survival data
+================
+Wenpu Ma (Georgia State University)\
+Gengsheng Qin (Georgia State University) [gqin@gsu.edu](mailto:gqin@gsu.edu)
+[![ORCID](https://img.shields.io/badge/ORCID-0000--0002--8058--3124-A6CE39?logo=orcid)](https://orcid.org/0000-0002-8058-3124)\
 Chi-Kuang Yeh (Georgia State University)
-[![ORCID 0000-0001-7057-2096](https://img.shields.io/badge/ORCID-0000--0001--7057--2096-A6CE39?logo=orcid)](https://orcid.org/0000-0001-7057-2096)
+[![ORCID](https://img.shields.io/badge/ORCID-0000--0001--7057--2096-A6CE39?logo=orcid)](https://orcid.org/0000-0001-7057-2096)
 
-**Package maintainer** — Chi-Kuang Yeh ([cyeh@gsu.edu](mailto:cyeh@gsu.edu))
+*December 16, 2026*
+
+<!-- badges: start -->
+
+[![R-CMD-check](https://github.com/sleepimon/survCER/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/sleepimon/survCER/actions/workflows/R-CMD-check.yaml)
+[![GitHub code size](https://img.shields.io/github/languages/code-size/sleepimon/survCER.svg)](https://github.com/sleepimon/survCER)
+[![License](https://img.shields.io/badge/license-GPL--3-blue.svg)](LICENSE)
+
+<!-- badges: end -->
+
+## Description
+
+This is an R package to estimate the average cost-effectiveness ratio
+(ACER) and the incremental cost-effectiveness ratio (ICER), and to
+construct their confidence intervals when both medical cost and survival
+time are subject to right censoring.
 
 ## Installation
 
-### Install from GitHub
+You may install the development version of `survCER` from GitHub by typing
 
-```r
-install.packages("remotes")
-remotes::install_github("sleepimon/survCER", build_vignettes = TRUE)
+``` r
+devtools::install_github("sleepimon/survCER") # or pak::pkg_install("sleepimon/survCER")
 library(survCER)
 ```
 
-### Install version 0.1.0 from the source archive
+Alternatively, you may download
+[`survCER_0.1.0.tar.gz`](https://raw.githubusercontent.com/sleepimon/survCER/main/downloads/survCER_0.1.0.tar.gz)
+and type the following in R from the directory where you saved the file.
 
-Download [`survCER_0.1.0.tar.gz`](https://raw.githubusercontent.com/sleepimon/survCER/main/downloads/survCER_0.1.0.tar.gz).
-Run the following commands in R from the folder containing the archive.
-
-```r
-install.packages("survival")
+``` r
 install.packages("survCER_0.1.0.tar.gz", repos = NULL, type = "source")
 library(survCER)
 ```
 
-### Reproducing earlier analyses
+The original version of the package,
+[`icerci`](https://raw.githubusercontent.com/sleepimon/survCER/wenpu/downloads/icerci_0.1.0.tar.gz),
+is available on the
+[`wenpu` branch](https://github.com/sleepimon/survCER/tree/wenpu).
+If you have used `icerci` before, you may use the same functions after
+loading `survCER` in a new R session.
 
-The [`wenpu` branch](https://github.com/sleepimon/survCER/tree/wenpu)
-preserves the source before the rename, including Wenpu Ma’s original
-[`icerci` 0.1.0 archive](https://raw.githubusercontent.com/sleepimon/survCER/wenpu/downloads/icerci_0.1.0.tar.gz).
-To switch from `icerci` to `survCER`, start a fresh R session and use
-`library(survCER)`. The function names and arguments are unchanged.
+## Details
 
-## Examples with simulated data
+Consider two treatments, say, the standard treatment ($k=0$) and a new
+treatment ($k=1$). Let $T_k$ be the survival time in years of a patient receiving
+treatment $k$ and let $M_k$ be the total medical cost incurred up to
+$\min(T_k,\tau)$, where $\tau$ is a prespecified time point. Denote the
+mean medical cost and the restricted mean survival time (RMST) by
 
-Both examples use the same 30-year horizon.
+$$
+\mu_{M,k}=E(M_k), \qquad
+\mu_{T,k}=E\{\min(T_k,\tau)\}=\int_0^\tau S_k(t)\,dt,
+$$
 
-```r
-library(survCER)
+respectively, where $S_k(t)$ is the survival function for treatment $k$.
+
+Suppose we are interested in the average cost per year of survival for
+patients receiving treatment $k$. The ACER is defined as
+
+$$
+\mathrm{ACER}_k=\frac{\mu_{M,k}}{\mu_{T,k}},\quad k=0,1.
+$$
+
+Now, if we replace the standard treatment by the new treatment, how much
+more do we have to spend for each additional year of survival? In this
+case, we are interested in the ICER, which is defined as
+
+$$
+\mathrm{ICER}=\frac{\mu_{M,1}-\mu_{M,0}}{\mu_{T,1}-\mu_{T,0}}.
+$$
+
+In the presence of censoring, we use the inverse probability weighted
+estimator of Bang and Tsiatis (2000) to estimate $\mu_{M,k}$ and the
+area under the Kaplan–Meier curve up to $\tau$ to estimate $\mu_{T,k}$.
+Since the medical cost and the survival time are observed on the same
+patient, the two estimators may be correlated. We use their influence
+functions to account for this correlation in constructing the normal
+approximation confidence intervals. For the Kaplan–Meier integral, we
+use the representation given by Stute (1995). We apply the finite-sample
+correction to the denominator only when computing the confidence limits.
+
+One might think that we could obtain the ICER by computing the ACER
+for each treatment and then taking the difference. Is this the case?
+Let us look at an example below.
+
+## Examples
+
+#### Estimation of the ACER for a single treatment
+
+We first generate a data set with 300 patients in each of the two
+treatment groups. The censoring proportion is set to be 30%, the true
+ICER is 3000 and the time horizon is 30 years.
+
+``` r
 set.seed(2026)
-d <- simulate_icer_data(n0 = 300, n1 = 300, R0 = 3000, censoring = 0.30, L = 30)
+my_data <- simulate_icer_data(n0 = 300, n1 = 300, R0 = 3000,
+                              censoring = 0.30, L = 30)
+round(attr(my_data, "truth")[c("R0", "ACER0", "ACER1")], 3)
+#       R0    ACER0    ACER1
+# 3000.000 1480.181 2070.532
 ```
 
-### ACER for one treatment arm
+Suppose we only have the data for patients receiving the new treatment.
+We may estimate the ACER and obtain its 95% confidence interval by using
+the function `acer_ci()`.
 
-For a single group, supply follow-up time, censoring status and cumulative
-cost. Here we select the treated group from the simulated data.
-
-```r
-treated <- subset(d, arm == 1)
-avg <- acer_ci(treated, time = "time", status = "status", cost = "cost",
-               tau = 30)
-coef(avg)
-confint(avg)
+``` r
+my_acer <- acer_ci(my_data[my_data$arm == 1, ], time = "time",
+                   status = "status", cost = "cost", tau = 30)
+round(coef(my_acer), 3)
+#     ACER
+# 1998.246
+round(confint(my_acer), 3)
+#         2.5 %   97.5 %
+# ACER 1934.119 2062.373
 ```
 
-### ICER for two treatment arms
+#### Estimation of the ICER for two treatments
 
-Use both arms to estimate the incremental ratio. The summary also reports
-the ACER for each arm.
+Now we use the observations from both groups. Let us first look at the
+estimated mean medical cost and RMST for each treatment.
 
-```r
-fit <- icer_ci(d, time = "time", status = "status", cost = "cost",
-               arm = "arm", tau = 30)
-summary(fit)
-confint(fit)
+``` r
+my_icer <- icer_ci(my_data, time = "time", status = "status",
+                   cost = "cost", arm = "arm", tau = 30)
+round(my_icer$arms[, c("mean_cost", "rmst")], 3)
+#         mean_cost   rmst
+# control  14372.88  9.776
+# treated  32802.37 16.416
 ```
 
-## Using your own data
+The estimated mean medical cost increases by 18429.49 and the estimated
+RMST increases by 6.64 years. Hence, the estimated cost per additional
+year of survival is $18429.49/6.64 \approx 2776$ using the rounded values.
+We may obtain all three estimates and their corresponding 95% confidence
+intervals by typing
 
-```r
-library(survCER)
+``` r
+round(summary(my_icer)$ratios, 3)
+#              estimate    lower    upper
+# ICER         2775.601 2390.705 3160.497
+# ACER_control 1470.257 1404.885 1535.629
+# ACER_treated 1998.246 1934.119 2062.373
+```
 
-# one row per subject: follow-up time, death indicator, cost over [0, min(time, tau)], arm
+In particular, the difference between the two estimated ACERs is
+$1998.246-1470.257=527.989$, whereas the estimated ICER is $2775.601$.
+Note also that the estimated ACER for the new treatment is **exactly the
+same** as the one obtained in the previous example.
+
+If we are only interested in the 90% confidence interval for the ICER,
+we may change the argument `level` in `confint()`.
+
+``` r
+round(confint(my_icer, parm = "ICER", level = 0.90), 3)
+#           5 %     95 %
+# ICER 2452.586 3098.616
+```
+
+#### What happens if the two treatments have similar survival times?
+
+In the last example, the survival times were generated from exponential
+distributions with rates 0.10 and 0.05, respectively.
+Let us change the latter to 0.098 and keep the true ICER at 3000.
+How much difference does it make to the confidence interval?
+
+``` r
+set.seed(2026)
+my_data2 <- simulate_icer_data(n0 = 300, n1 = 300, R0 = 3000,
+                               censoring = 0.30, L = 30, lambda1 = 0.098)
+my_icer2 <- icer_ci(my_data2, time = "time", status = "status",
+                    cost = "cost", arm = "arm", tau = 30)
+round(summary(my_icer2)$increments[, c("estimate", "se")], 3)
+#                       estimate       se
+# Incremental mean cost -271.645 1011.839
+# Incremental RMST         0.486    0.833
+round(confint(my_icer2, parm = "ICER"), 3)
+#          2.5 %   97.5 %
+# ICER -6331.931 5214.842
+```
+
+The estimated difference in RMST is now only 0.486 years with a standard
+error of 0.833 years. Although we set the true ICER to be the same in
+both examples, the resulting confidence interval is much wider in the
+second example. The function `icer_ci()` gives a warning in this case
+since the denominator is not significantly different from zero. The
+normal approximation for the ratio may be unreliable.
+
+#### Using your own data
+
+For instance, suppose the follow-up time is recorded in years and we
+would like to estimate the ICER over a period of four years. For each
+patient, `cost_tau` should include the cost incurred up to the end of
+the observed follow-up or the fourth year, whichever comes first.
+
+``` r
 fit <- icer_ci(mydata, time = "fu_years", status = "death",
                cost = "cost_tau", arm = "treatment", tau = 4)
-fit
-summary(fit)                 # ICER + both ACERs, increments, per-arm diagnostics
-confint(fit, level = 0.90)   # any level, no refit
+summary(fit)
 ```
 
-See `vignette("survCER")` for data preparation (choosing τ, truncating costs).
+Here `death` is 1 if death is observed and 0 if the observation is
+censored. For details on the preparation of the data, please see the
+[package vignette](vignettes/survCER.Rmd).
 
-## How Mean–Mean works
+## Other cost-effectiveness ratios
 
-For each arm $k$, the package estimates two means over the same time
-horizon $\tau$.
+So far, we have used the mean for both medical cost and survival time.
+One might ask what happens if we use the median for one or both of
+these variables. For instance, we may be interested in the difference
+in median medical costs divided by the difference in mean survival times.
 
-- **Mean cost** $\widehat{\mu}_{M,k}$ is the estimated mean cumulative
-  medical cost through death or $\tau$, whichever comes first. The
-  Bang–Tsiatis (2000) estimator weights complete cost observations by the
-  inverse probability of remaining uncensored.
-- **Restricted mean survival time (RMST)** $\widehat{\mu}_{T,k}$ is the
-  area under the estimated Kaplan–Meier survival curve up to $\tau$.
+Let $\mu$ and $m$ denote the mean and median, respectively, and let
+$\Delta x=x_1-x_0$. In the following table, **the first term refers to
+medical cost and the second to survival time**.
 
-`acer_ci()` divides the two estimates within one arm. `icer_ci()` first
-subtracts the control estimate (arm 0) from the treatment estimate (arm 1)
-for each outcome, then divides the two differences.
+| Cost–Survival | ACER for treatment $k$ | ICER |
+| --- | --- | --- |
+| Mean–Mean | $\mu_{M,k}/\mu_{T,k}$ | $\Delta\mu_M/\Delta\mu_T$ |
+| Median–Median | $m_{M,k}/m_{T,k}$ | $\Delta m_M/\Delta m_T$ |
+| Median–Mean | $m_{M,k}/\mu_{T,k}$ | $\Delta m_M/\Delta\mu_T$ |
+| Mean–Median | $\mu_{M,k}/m_{T,k}$ | $\Delta\mu_M/\Delta m_T$ |
 
-$$
-\widehat{\mathrm{ACER}}_k =
-\frac{\widehat{\mu}_{M,k}}{\widehat{\mu}_{T,k}},
-\qquad
-\widehat{\mathrm{ICER}} =
-\frac{\widehat{\mu}_{M,1} - \widehat{\mu}_{M,0}}
-     {\widehat{\mu}_{T,1} - \widehat{\mu}_{T,0}}.
-$$
+Only the **Mean–Mean** case is available in version 0.1.0. In extending
+the methods to the other three cases, we need to account for censoring
+when estimating the medians and their influence functions. In particular,
+the median survival time may not be estimable during follow-up. If the
+two median survival times are equal, the ICER based on their difference
+is undefined.
 
-Both functions use the joint influence functions of the cost and survival
-estimators to account for their dependence within patients. The normal
-confidence intervals include a finite-sample correction to the denominator.
-This correction affects the interval only. The point estimates use the
-ratios above.
+## Numerical studies
 
-## Planned extensions
+You may download the [R code for the simulation study](paper-simulation/section31_factorial.R).
+In the
+[tests](tests/testthat), we compare the influence functions computed
+using the vectorized code with those obtained by evaluating the sums
+term by term. We also compare the estimates and confidence intervals
+with those from the original simulation program using the same random
+numbers.
 
-**Cost comes first and survival second** in every combination. For example,
-Median–Mean pairs median cumulative cost with restricted mean survival time.
-Together, the four combinations define four types of ACER and four types
-of ICER. An ACER describes one arm and an ICER compares two arms.
+For related work on censored medical costs, see the Stata command
+`hcost` of Chen, Rolfes and Zhao (2015) and its R implementation
+[`ccostr`](https://github.com/CLINDA-AAU/ccostr). For net benefit
+regression, see [`NetBenReg`](https://github.com/shuaichencode/NetBenReg).
 
-Let $\mu$ denote a mean and $m$ a median. Subscripts $M$ and $T$ refer to
-cost and survival time, respectively. For any arm-specific summary $x_k$,
-write $\Delta x = x_1 - x_0$.
+## TODO
 
-| Cost–Survival | ACER in arm $k$ | ICER across arms | Status |
-| --- | --- | --- | --- |
-| Mean–Mean | $\mu_{M,k}/\mu_{T,k}$ | $\Delta\mu_M/\Delta\mu_T$ | Available in 0.1.0 |
-| Median–Median | $m_{M,k}/m_{T,k}$ | $\Delta m_M/\Delta m_T$ | Planned |
-| Median–Mean | $m_{M,k}/\mu_{T,k}$ | $\Delta m_M/\Delta\mu_T$ | Planned |
-| Mean–Median | $\mu_{M,k}/m_{T,k}$ | $\Delta\mu_M/\Delta m_T$ | Planned |
+- [x] Compute the mean-based ACER and ICER and their confidence intervals.
+- [x] Compare the estimated mean medical costs with those obtained using
+  [`ccostr`](https://github.com/CLINDA-AAU/ccostr) on the simulated
+  `hcost` data of Chen, Rolfes and Zhao (2015).
+- [ ] Extend `acer_ci()` and `icer_ci()` to the Median–Median,
+  Median–Mean and Mean–Median cases.
+- [ ] Add two arguments, `cost_stat` and `surv_stat`, to specify the
+  measure used for each variable. Both would default to `"mean"`.
 
-The median extensions will require estimators and confidence intervals
-that account for censoring, including influence functions for the median
-estimators. If follow-up ends before the survival curve reaches 50%,
-the median survival time may remain unknown. If both arms have the same
-median survival time, the ICER using that difference is undefined because
-its denominator is zero.
+For example, the following two calls illustrate the proposed syntax
+for a future version.
 
-### Proposed R interface
+``` r
+# Median–Mean ICER (proposed)
+# icer_ci(my_data, "time", "status", "cost", "arm", tau = 30,
+#         cost_stat = "median", surv_stat = "mean")
 
-**The following calls illustrate the proposal. Version 0.1.0 does not
-accept `cost_stat` or `surv_stat`.** Both arguments would default to
-`"mean"` to preserve existing calls. Each could independently take
-`"mean"` or `"median"`.
-
-```r
-# Proposed Median–Mean ICER using the two arms from the example above
-icer_ci(d, time = "time", status = "status", cost = "cost",
-        arm = "arm", tau = 30,
-        cost_stat = "median", surv_stat = "mean")
-
-# Proposed Mean–Median ACER using the treated arm
-acer_ci(treated, time = "time", status = "status", cost = "cost",
-        tau = 30, cost_stat = "mean", surv_stat = "median")
+# Mean–Median ACER (proposed)
+# acer_ci(my_data[my_data$arm == 1, ], "time", "status", "cost", tau = 30,
+#         cost_stat = "mean", surv_stat = "median")
 ```
-
-## Validation
-
-The test suite (`tests/testthat`) checks that the vectorized influence
-functions match a term-by-term loop implementation of the formulas, that the
-package reproduces the paper's simulation script exactly on identical random
-draws, and that the Bang–Tsiatis mean cost agrees with the independent
-implementation in [ccostr](https://github.com/CLINDA-AAU/ccostr) (an R port
-of the Stata `hcost` command) on its example data.
-
-## Related software
-
-- `hcost` (Stata; Chen, Rolfes & Zhao, 2015, *Stata Journal*): mean costs with
-  censored data (Lin, Bang–Tsiatis, Zhao–Tian) and ICER with Fieller CI.
-- [ccostr](https://github.com/CLINDA-AAU/ccostr) (R): port of `hcost` mean-cost estimators.
-- [NetBenReg](https://github.com/shuaichencode/NetBenReg) (R; Chen, Bang & Hoch, 2024):
-  net-benefit regression for censored, possibly observational, CEA data.
-
-`survCER` is complementary: it targets inference on the cost-effectiveness
-*ratios* themselves.
 
 ## Citation
 
-```r
-citation("survCER")
-```
+To cite the package, you may type `citation("survCER")` in R.
 
-## License and test data
-
+The package is maintained by Chi-Kuang Yeh ([cyeh@gsu.edu](mailto:cyeh@gsu.edu)).
 Copyright © 2026 Wenpu Ma, Gengsheng Qin and Chi-Kuang Yeh.
-The `survCER` code is licensed under the [GNU General Public License,
-version 3 only (GPL-3)](LICENSE).
+The package is distributed under [GPL-3](LICENSE). Please see
+[the acknowledgements for the test data](inst/COPYRIGHTS).
 
-The simulated `hcost` data used for validation come from Shuai Chen,
-Jennifer Rolfes and Hongwei Zhao (2015), *The Stata Journal*, via
-`ccostr`. See the [third-party notices](inst/COPYRIGHTS) for details.
+## Reference
 
-## Source layout
-
-- `R/`: package functions.
-- `man/` and `vignettes/`: function documentation and tutorial.
-- `tests/testthat/`: the author's validation tests and reference fixtures.
-- `paper-simulation/section31_factorial.R`: Section 3.1 simulation using the package.
-- `downloads/survCER_0.1.0.tar.gz`: installable source package.
-- `downloads/icerci_0.1.0.tar.gz`: original build supplied by Wenpu Ma, preserved for reproducibility.
-
-For local development checks:
-
-```r
-install.packages(c("testthat", "knitr", "rmarkdown", "rcmdcheck"))
-testthat::test_local(".")
-rcmdcheck::rcmdcheck(".", args = "--no-manual")
-```
+1.  Bang, Heejung and Tsiatis, Anastasios A. (2000). [Estimating medical
+    costs with censored data](https://doi.org/10.1093/biomet/87.2.329).
+    *Biometrika*, 87, 329–343.
+2.  Chen, Shuai, Rolfes, Jennifer and Zhao, Hongwei (2015). [Estimation of
+    mean health care costs and incremental cost-effectiveness ratios with
+    possibly censored data](https://doi.org/10.1177/1536867X1501500305).
+    *The Stata Journal*, 15, 698–711.
+3.  Stute, Winfried (1995). [The central limit theorem under random
+    censorship](https://doi.org/10.1214/aos/1176324528).
+    *The Annals of Statistics*, 23, 422–439.
